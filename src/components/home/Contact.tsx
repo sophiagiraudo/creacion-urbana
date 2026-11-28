@@ -3,7 +3,6 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ContactForm } from "./ContactForm";
 import { Accent } from "@/components/ui/WipeWord";
 import { PlanSketch } from "@/components/ui/PlanSketch";
-import { InstagramIcon } from "@/components/ui/InstagramIcon";
 
 export function Contact() {
   const channels = Object.values(contactChannels).filter((c) => c.verified && c.href && c.value);
@@ -25,10 +24,7 @@ export function Contact() {
             <ul className="mt-10 space-y-3">
               {channels.map((c) => (
                 <li key={c.label} className="flex gap-4 text-sm">
-                  <span className="flex w-28 items-center gap-2 text-muted">
-                    {c.label === "Instagram" ? <InstagramIcon className="size-4" /> : null}
-                    {c.label}
-                  </span>
+                  <span className="w-24 text-muted">{c.label}</span>
                   <a
                     href={c.href ?? undefined}
                     className="text-night underline underline-offset-4"

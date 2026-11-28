@@ -68,17 +68,16 @@ export function Tagline({ className = "" }: { className?: string }) {
 }
 
 /**
- * Versión horizontal (header/footer): isotipo en trazos + nombre compuesto en Montserrat liviana.
- * El grosor de las letras acompaña al de las líneas del isotipo (el SVG oficial tiene letras
- * gruesas y rasterizadas que a este tamaño pesan más que el dibujo).
+ * Versión horizontal (header): isotipo, nombre y bajada del logo oficial en vector
+ * (Montserrat Bold, igual que la marca), en una línea. Hereda el color con `currentColor`.
  */
 export function LogoHorizontal({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-3.5 ${className}`}>
-      <Iso className="h-10 w-auto" weight={1.05} />
-      <span aria-hidden="true" className="flex flex-col gap-[0.4rem] whitespace-nowrap font-brand uppercase leading-none">
-        <span className="text-[0.75rem] font-medium tracking-[0.26em]">Creación Urbana</span>
-        <span className="hidden text-[0.5rem] font-normal tracking-[0.34em] opacity-70 sm:block">Construcción &amp; Remodelación</span>
+    <span className={`inline-flex items-center gap-3 ${className}`}>
+      <LogoIso className="h-11 w-auto" />
+      <span aria-hidden="true" className="flex flex-col items-start gap-[0.4rem]">
+        <Wordmark className="h-[0.8rem] w-auto" />
+        <Tagline className="hidden h-[0.36rem] w-auto opacity-75 sm:block" />
       </span>
       <span className="sr-only">Creación Urbana — Construcción &amp; Remodelación</span>
     </span>
