@@ -1,0 +1,84 @@
+import Link from "next/link";
+import { contactChannels, nav, site } from "@/config/site";
+import { LogoStacked } from "@/components/brand/Logo";
+import { Year } from "@/components/ui/Year";
+import { Marquee } from "@/components/ui/Marquee";
+
+const marqueeItems = ["Gestión integral", "Diseño", "Acompañamiento", "Desarrollos propios", "Remodelaciones", "Inversiones"];
+
+/** Footer sobrio: marca, tres columnas de datos y la línea legal. Arriba, una banda sutil de texto en movimiento. */
+export function Footer() {
+  const instagram = contactChannels.instagram;
+  return (
+    <footer className="on-dark bg-night-deep text-paper">
+      <Marquee
+        className="border-b border-paper/10 py-5 font-serif text-[1.375rem] font-light text-paper/45 md:text-[1.625rem]"
+        items={[...marqueeItems, ...marqueeItems]}
+      />
+      <div className="shell pb-10 pt-16 md:pt-20">
+        <div className="grid-12 gap-y-12">
+          <Link
+            href="/#inicio"
+            className="col-span-4 inline-block self-start text-paper md:col-span-3"
+            aria-label="Creación Urbana, volver al inicio"
+          >
+            <LogoStacked className="w-[11rem] md:w-[12rem]" />
+          </Link>
+
+          <div className="col-span-4 grid grid-cols-2 gap-x-6 gap-y-10 md:col-span-9 md:grid-cols-4">
+            <nav aria-label="Pie de página">
+              <p className="type-eyebrow text-fog">Navegación</p>
+              <ul className="mt-5 space-y-2">
+                {nav.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className="type-eyebrow text-paper transition-colors hover:text-sky">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div>
+              <p className="type-eyebrow text-fog">Ubicación</p>
+              <p className="mt-5 text-sm leading-relaxed text-paper">
+                {site.locality}, {site.region}
+                <br />
+                {site.country}
+              </p>
+            </div>
+
+            {instagram.href ? (
+              <div>
+                <p className="type-eyebrow text-fog">Seguinos</p>
+                <a
+                  href={instagram.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-block text-sm text-paper transition-colors hover:text-sky"
+                >
+                  Instagram {instagram.value}
+                  <span className="sr-only"> (se abre en una pestaña nueva)</span>
+                </a>
+              </div>
+            ) : null}
+
+            <div>
+              <p className="type-eyebrow text-fog">Contacto</p>
+              <Link href="/#contacto" className="mt-5 inline-block text-sm text-paper transition-colors hover:text-sky">
+                Escribinos ↗
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-16 flex flex-col gap-2 text-xs text-fog md:mt-20 md:flex-row md:justify-between">
+          <p>
+            © <Year /> {site.name}. Todos los derechos reservados.
+          </p>
+          <p>Algunas imágenes corresponden a proyectos en desarrollo.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

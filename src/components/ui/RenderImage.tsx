@@ -1,0 +1,81 @@
+import Image from "next/image";
+import { isPublishable, type MediaAsset } from "@/lib/media";
+import { withBasePath } from "@/lib/image-loader";
+
+interface RenderImageProps {
+  asset: MediaAsset;
+  sizes: string;
+  /** Pie de foto opcional (nombre del proyecto), debajo de la imagen. */
+  caption?: string;
+  priority?: boolean;
+  className?: string;
+  /** Proporción forzada (ancho/alto). Si no se pasa, usa la del recurso. */
+  ratio?: number;
+  /**
+   * Evita que la imagen se muestre más ancha que su tamaño real (no se pixela).
+   * Con recortes, se limita al ancho efectivo del recorte según la proporción.
+   */
+  native?: boolean;
+  /** Imagen "viva": paneo y zoom lentos en loop (se ve como un video corto). */
+  moving?: boolean;
+  /** Video corto (mp4/webm, sin audio) que reemplaza a la imagen; la imagen queda como póster. */
+  video?: string;
+}
+
+/**
+ * Imagen con dimensiones reservadas y exclusión automática de recursos no aprobados en producción.
+ */
+export function RenderImage({
+  asset,
+  sizes,
+  caption,
+  priority = false,
+  className = "",
+  ratio,
+  native = false,
+  moving = false,
+  video,
+}: RenderImageProps) {
+  const aspect = ratio ?? asset.width / asset.height;
+  const effectiveWidth = Math.min(asset.width, Math.round(asset.height * aspect));
+  const figureStyle: React.CSSProperties = native ? { maxWidth: effectiveWidth } : {};
+
+  if (!isPublishable(asset)) {
+    return (
+      <div
+        className={`relative flex w-full items-end bg-stone ${className}`}
+        style={{ aspectRatio: aspect, ...figureStyle }}
+        role="img"
+        aria-label="Imagen pendiente de aprobación"
+      >
+        <span className="type-eyebrow m-4 text-muted">Imagen pendiente de aprobación</span>
+      </div>
+    );
+  }
+
+  return (
+    <figure className={`w-full ${className}`} style={figureStyle}>
+      <div
+        className={`relative w-full overflow-hidden bg-stone ${moving && !video ? "ken-burns" : "img-zoom"}`}
+        style={{ aspectRatio: aspect }}
+      >
+        {video ? (
+          <video
+            src={withBasePath(video)}
+            poster={withBasePath(asset.src)}
+            aria-label={asset.alt}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="absolute inset-0 size-full object-cover"
+          />
+        ) : (
+          <Image src={asset.src} alt={asset.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        )}
+      </div>
+      {caption ? <figcaption className="type-eyebrow mt-3 text-muted">{caption}</figcaption> : null}
+    </figure>
+  );
+}
