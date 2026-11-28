@@ -75,11 +75,7 @@ export function ContactForm() {
   const errorList = (Object.keys(errors) as Field[]).filter((k) => errors[k]);
 
   return (
-    <form noValidate onSubmit={onSubmit} aria-describedby={`${uid}-aviso`} className="w-full">
-      <p id={`${uid}-aviso`} className="mb-10 text-xs text-muted">
-        Formulario en prueba: todavía no envía datos.
-      </p>
-
+    <form noValidate onSubmit={onSubmit} className="w-full">
       {status === "invalid" && errorList.length > 0 ? (
         <div
           ref={summaryRef}

@@ -146,9 +146,10 @@
     font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
     line-height: 1.65;
   }
-  /* Palabra destacada: solo cursiva, mismo color (sobre oscuro pasa a celeste) */
+  /* Palabra destacada: cursiva en azul petróleo (sobre oscuro pasa a celeste) */
   .accent {
     font-style: italic;
+    color: var(--color-sky-deep);
   }
   .on-dark .accent,
   .accent-light {

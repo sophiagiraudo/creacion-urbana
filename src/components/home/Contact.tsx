@@ -2,13 +2,15 @@ import { contactChannels } from "@/config/site";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ContactForm } from "./ContactForm";
 import { Accent } from "@/components/ui/WipeWord";
+import { PlanSketch } from "@/components/ui/PlanSketch";
 
 export function Contact() {
   const channels = Object.values(contactChannels).filter((c) => c.verified && c.href && c.value);
 
   return (
-    <section id="contacto" aria-labelledby="contacto-titulo" className="bg-lamina">
-      <div className="shell grid-12 py-24 md:py-28 lg:py-32">
+    <section id="contacto" aria-labelledby="contacto-titulo" className="relative overflow-hidden bg-lamina">
+      <PlanSketch className="pointer-events-none absolute bottom-8 left-[max(1.5rem,calc(50vw-42rem))] hidden w-[15rem] text-night/30 lg:block" />
+      <div className="shell grid-12 relative py-24 md:py-28 lg:py-32">
         <div className="col-span-4 md:col-span-12 lg:col-span-5">
           <SectionLabel>Contacto</SectionLabel>
           <h2 id="contacto-titulo" className="type-headline mt-8 text-night">
