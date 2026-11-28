@@ -66,7 +66,7 @@ export function ProjectsSequence({ children }: { children: React.ReactNode }) {
       id="proyectos"
       data-mode={mode}
       aria-labelledby="proyectos-titulo"
-      className="projects bg-sky-soft"
+      className="projects bg-ivory"
     >
       {children}
     </section>

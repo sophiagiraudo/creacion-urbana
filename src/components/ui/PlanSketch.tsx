@@ -4,7 +4,8 @@ import { motion, useReducedMotion } from "motion/react";
 
 /**
  * Detalle de plano para fondos: esquina de muro, puerta con su giro y dos cotas.
- * Se dibuja una vez al entrar en pantalla. Decorativo; hereda el color con `currentColor`.
+ * Espejado: la esquina queda a la derecha y las cotas hacia afuera. Se dibuja una vez al entrar en pantalla.
+ * Decorativo; hereda el color con `currentColor`.
  */
 const lines = [
   // Muro en L (doble línea)
@@ -28,38 +29,40 @@ export function PlanSketch({ className = "" }: { className?: string }) {
 
   return (
     <svg viewBox="0 0 440 380" fill="none" stroke="currentColor" aria-hidden="true" className={className}>
-      {lines.map((l) => (
+      <g transform="translate(440 0) scale(-1 1)">
+        {lines.map((l) => (
+          <motion.path
+            key={l.d}
+            d={l.d}
+            strokeWidth={l.w}
+            {...(reduce
+              ? {}
+              : {
+                  initial: { pathLength: 0, opacity: 0 },
+                  whileInView: { pathLength: 1, opacity: 1 },
+                  viewport: view,
+                  transition: {
+                    pathLength: { duration: 1.4, delay: 0.2 + l.at, ease: [0.65, 0, 0.35, 1] },
+                    opacity: { duration: 0.01, delay: 0.2 + l.at },
+                  },
+                })}
+          />
+        ))}
+        {/* Giro de la puerta */}
         <motion.path
-          key={l.d}
-          d={l.d}
-          strokeWidth={l.w}
+          d="M250 204 A80 80 0 0 1 330 284"
+          strokeWidth={0.75}
+          strokeDasharray="3 5"
           {...(reduce
             ? {}
             : {
-                initial: { pathLength: 0, opacity: 0 },
-                whileInView: { pathLength: 1, opacity: 1 },
+                initial: { opacity: 0 },
+                whileInView: { opacity: 1 },
                 viewport: view,
-                transition: {
-                  pathLength: { duration: 1.4, delay: 0.2 + l.at, ease: [0.65, 0, 0.35, 1] },
-                  opacity: { duration: 0.01, delay: 0.2 + l.at },
-                },
+                transition: { duration: 0.8, delay: 1.6 },
               })}
         />
-      ))}
-      {/* Giro de la puerta */}
-      <motion.path
-        d="M250 204 A80 80 0 0 1 330 284"
-        strokeWidth={0.75}
-        strokeDasharray="3 5"
-        {...(reduce
-          ? {}
-          : {
-              initial: { opacity: 0 },
-              whileInView: { opacity: 1 },
-              viewport: view,
-              transition: { duration: 0.8, delay: 1.6 },
-            })}
-      />
+      </g>
       <motion.g
         fill="currentColor"
         stroke="none"
@@ -76,9 +79,9 @@ export function PlanSketch({ className = "" }: { className?: string }) {
               transition: { duration: 0.8, delay: 1.8 },
             })}
       >
-        <text x={155} y={344}>2,85</text>
-        <text x={335} y={344}>2,70</text>
-        <text x={-170} y={8} transform="rotate(-90)">3,20</text>
+        <text x={285} y={344}>2,85</text>
+        <text x={105} y={344}>2,70</text>
+        <text x={-170} y={440} transform="rotate(-90)">3,20</text>
       </motion.g>
     </svg>
   );

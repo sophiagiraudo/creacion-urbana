@@ -29,7 +29,7 @@ export function Differential() {
         <div className="col-span-4 md:col-span-12">
           <SectionLabel>Diferencial</SectionLabel>
         </div>
-        <div className="col-span-4 mt-10 md:col-span-12 md:mt-12 lg:col-span-8">
+        <div className="col-span-4 mt-10 md:col-span-12 md:mt-12 lg:col-span-7">
           <Reveal>
             <h2 id="diferencial-titulo" className="type-display text-night">
               La tranquilidad de{" "}
@@ -38,9 +38,9 @@ export function Differential() {
             </h2>
           </Reveal>
         </div>
-        <div className="col-span-4 mt-10 md:col-span-8 lg:col-span-4 lg:col-start-9 lg:mt-0 lg:self-end">
+        <div className="col-span-4 mt-10 md:col-span-8 lg:col-span-5 lg:col-start-8 lg:mt-0 lg:self-end">
           <Reveal delay={0.1}>
-            <p className="type-body-lg text-body">
+            <p className="text-[0.9375rem] leading-relaxed text-body">
               Nos ocupamos del proceso completo: la búsqueda de la oportunidad, el diseño, la coordinación de la
               obra y el seguimiento de cada detalle. Vos te enfocás en lo que importa: imaginar cómo vas a
               habitar tu nuevo espacio.

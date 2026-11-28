@@ -3,6 +3,7 @@ import { contactChannels, nav, site } from "@/config/site";
 import { LogoStacked } from "@/components/brand/Logo";
 import { Year } from "@/components/ui/Year";
 import { Marquee } from "@/components/ui/Marquee";
+import { InstagramIcon } from "@/components/ui/InstagramIcon";
 
 const marqueeItems = ["Gestión integral", "Diseño", "Acompañamiento", "Desarrollos propios", "Remodelaciones", "Inversiones"];
 
@@ -55,9 +56,10 @@ export function Footer() {
                   href={instagram.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-block text-sm text-paper transition-colors hover:text-sky"
+                  className="mt-5 inline-flex items-center gap-2 text-sm text-paper transition-colors hover:text-sky"
                 >
-                  Instagram {instagram.value}
+                  <InstagramIcon className="size-4" />
+                  {instagram.value}
                   <span className="sr-only"> (se abre en una pestaña nueva)</span>
                 </a>
               </div>

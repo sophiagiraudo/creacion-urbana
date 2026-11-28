@@ -3,14 +3,15 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ContactForm } from "./ContactForm";
 import { Accent } from "@/components/ui/WipeWord";
 import { PlanSketch } from "@/components/ui/PlanSketch";
+import { InstagramIcon } from "@/components/ui/InstagramIcon";
 
 export function Contact() {
   const channels = Object.values(contactChannels).filter((c) => c.verified && c.href && c.value);
 
   return (
     <section id="contacto" aria-labelledby="contacto-titulo" className="relative overflow-hidden bg-lamina">
-      <PlanSketch className="pointer-events-none absolute bottom-8 left-[max(1.5rem,calc(50vw-42rem))] hidden w-[15rem] text-night/30 lg:block" />
-      <div className="shell grid-12 relative py-24 md:py-28 lg:py-32">
+      <PlanSketch className="pointer-events-none absolute bottom-2 -left-20 hidden w-[28rem] text-night/35 lg:block" />
+      <div className="shell grid-12 relative py-24 md:py-28 lg:pb-60 lg:pt-32">
         <div className="col-span-4 md:col-span-12 lg:col-span-5">
           <SectionLabel>Contacto</SectionLabel>
           <h2 id="contacto-titulo" className="type-headline mt-8 text-night">
@@ -24,7 +25,10 @@ export function Contact() {
             <ul className="mt-10 space-y-3">
               {channels.map((c) => (
                 <li key={c.label} className="flex gap-4 text-sm">
-                  <span className="w-24 text-muted">{c.label}</span>
+                  <span className="flex w-28 items-center gap-2 text-muted">
+                    {c.label === "Instagram" ? <InstagramIcon className="size-4" /> : null}
+                    {c.label}
+                  </span>
                   <a
                     href={c.href ?? undefined}
                     className="text-night underline underline-offset-4"
