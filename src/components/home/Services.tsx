@@ -116,8 +116,7 @@ export function Services() {
                           <p className="max-w-[30rem] text-[0.9375rem] leading-relaxed text-body">{s.description}</p>
                           <RenderImage
                             asset={s.image}
-                            ratio={16 / 10}
-                            native
+                            ratio={4 / 3}
                             className="mt-5"
                             sizes="(min-width: 768px) 640px, 100vw"
                           />

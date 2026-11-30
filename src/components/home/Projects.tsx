@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { featuredProjects } from "@/data/projects";
+import { isPublishable, type MediaAsset } from "@/lib/media";
 import { RenderImage } from "@/components/ui/RenderImage";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ArrowLink } from "@/components/ui/ArrowLink";
@@ -35,18 +37,19 @@ export function Projects() {
               aria-labelledby={`p-${first.slug}`}
               className="project-panel project-panel--wide grid-12 items-center lg:py-20"
             >
-              <div className="col-span-4 md:col-span-7">
+              <ProjectCard project={first} />
+              <div className="hidden lg:col-span-7 lg:block">
                 {first.images[0] ? (
                   <RenderImage asset={first.images[0]} badge={first.disclaimer} native moving sizes="(min-width: 768px) 652px, 100vw" />
                 ) : null}
               </div>
-              <div className="col-span-4 mt-5 md:col-span-5 md:mt-0 md:pl-4">
+              <div className="hidden lg:col-span-5 lg:block lg:pl-4">
                 <ProjectMeta project={first} />
                 {first.images[1] ? (
                   <RenderImage
                     asset={first.images[1]}
                     native
-                    className="mt-10 hidden md:block"
+                    className="mt-10"
                     sizes="(min-width: 768px) 30vw, 100vw"
                   />
                 ) : null}
@@ -59,18 +62,19 @@ export function Projects() {
               aria-labelledby={`p-${second.slug}`}
               className="project-panel project-panel--wide grid-12 items-center lg:py-20"
             >
-              <div className="order-2 col-span-4 mt-5 md:order-1 md:col-span-4 md:mt-0">
+              <ProjectCard project={second} />
+              <div className="hidden lg:col-span-4 lg:block">
                 <ProjectMeta project={second} />
                 {second.images[1] ? (
                   <RenderImage
                     asset={second.images[1]}
                     native
-                    className="mt-10 hidden md:block"
+                    className="mt-10"
                     sizes="(min-width: 1024px) 22vw, 30vw"
                   />
                 ) : null}
               </div>
-              <div className="order-1 col-span-4 md:order-2 md:col-span-8">
+              <div className="hidden lg:col-span-8 lg:block">
                 {second.images[0] ? (
                   <RenderImage
                     asset={second.images[0]}
@@ -79,7 +83,7 @@ export function Projects() {
                     sizes="(min-width: 1024px) 46vw, (min-width: 768px) 64vw, 100vw"
                   />
                 ) : null}
-                <div className="mt-6 hidden grid-cols-2 gap-6 md:grid">
+                <div className="mt-6 grid grid-cols-2 gap-6">
                   {second.images.slice(2, 4).map((img, i) => (
                     <RenderImage
                       key={`${second.slug}-${i}`}
@@ -109,17 +113,51 @@ export function Projects() {
   );
 }
 
+/** `labelled`: lleva el id que usa el aria-labelledby del <article> (solo una de las dos versiones). */
 function ProjectMeta({
   project,
+  labelled = false,
 }: {
   project: { slug: string; title: string; summary: string };
+  labelled?: boolean;
 }) {
   return (
     <div>
-      <h3 id={`p-${project.slug}`} className="type-title text-night">
+      <h3 id={labelled ? `p-${project.slug}` : undefined} className="type-title text-night">
         {project.title}
       </h3>
       <p className="mt-4 max-w-[26rem] text-[0.9375rem] leading-relaxed text-body">{project.summary}</p>
+    </div>
+  );
+}
+
+type Project = { slug: string; title: string; summary: string; disclaimer?: string | null; images: MediaAsset[] };
+
+/**
+ * Tarjeta del slider (móvil y tablet). Misma estructura en todos los proyectos para que las fotos
+ * queden alineadas entre slides: foto principal 16:10 y abajo una fila de fotos de igual altura
+ * (franja 8:3), todas recortadas al centro.
+ */
+function ProjectCard({ project }: { project: Project }) {
+  const [main, ...rest] = project.images.filter(isPublishable);
+  const extras = rest.slice(0, 2);
+  return (
+    <div className="col-span-4 md:col-span-12 lg:hidden">
+      {main ? (
+        <RenderImage asset={main} badge={project.disclaimer} moving ratio={16 / 10} sizes="(min-width: 768px) 80vw, 86vw" />
+      ) : null}
+      {extras.length ? (
+        <div className={`mt-2 grid aspect-[8/3] gap-2 ${extras.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
+          {extras.map((img) => (
+            <div key={img.src} className="relative overflow-hidden bg-stone">
+              <Image src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 40vw, 43vw" className="object-cover object-center" />
+            </div>
+          ))}
+        </div>
+      ) : null}
+      <div className="mt-5">
+        <ProjectMeta project={project} labelled />
+      </div>
     </div>
   );
 }

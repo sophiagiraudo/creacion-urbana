@@ -18,7 +18,8 @@ export const services: Service[] = [
     number: "02",
     title: "Remodelaciones integrales",
     description: "Transformamos tu propiedad gestionando cada etapa del proceso.",
-    image: media.anochecerIzquierda,
+    // Imagen casi cuadrada: recorta bien en 4:3 (escritorio y desplegable móvil). La vertical anterior quedaba muy cortada.
+    image: media.atardecerFrente,
   },
   {
     number: "03",
