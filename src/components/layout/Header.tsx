@@ -29,7 +29,8 @@ export function Header() {
 
     const focusables = () =>
       Array.from(panelRef.current?.querySelectorAll<HTMLElement>("a[href], button") ?? []);
-    focusables()[0]?.focus();
+    // El foco va al panel (sin contorno) y no al primer link, para que "Inicio" no aparezca marcado.
+    panelRef.current?.focus({ preventScroll: true });
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -65,12 +66,22 @@ export function Header() {
   }, [open, close]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line">
+    <header className={`sticky top-0 z-50 border-b transition-colors duration-300 ${open ? "border-night/15" : "border-line"}`}>
       {/* El blur va en una capa aparte: backdrop-filter en el <header> convertiría al header en el
           contenedor de los hijos `fixed` y el panel del menú móvil quedaría con altura 0. */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ivory/75 backdrop-blur-xl backdrop-saturate-150" />
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 -z-10 transition-colors duration-300 ${
+          open ? "bg-sky" : "bg-ivory/75 backdrop-blur-xl backdrop-saturate-150"
+        }`}
+      />
       <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
-        <Link href="/#inicio" className="text-night" aria-label="Creación Urbana, ir al inicio">
+        <Link
+          href="/#inicio"
+          onClick={() => close(false)}
+          className={`transition-colors duration-300 ${open ? "text-paper" : "text-night"}`}
+          aria-label="Creación Urbana, ir al inicio"
+        >
           <LogoHorizontal />
         </Link>
 
@@ -127,7 +138,8 @@ export function Header() {
             ref={panelRef}
             id={menuId}
             data-lenis-prevent
-            className="on-dark fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto bg-night lg:hidden"
+            tabIndex={-1}
+            className="fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto bg-sky outline-none lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -138,7 +150,7 @@ export function Header() {
                 {nav.map((item, i) => (
                   <motion.li
                     key={item.href}
-                    className="border-b border-paper/10"
+                    className="border-b border-night/15"
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.45, delay: 0.04 * i, ease: [0.22, 1, 0.36, 1] }}
@@ -146,14 +158,14 @@ export function Header() {
                     <Link
                       href={item.href}
                       onClick={() => close(false)}
-                      className="flex items-baseline gap-4 py-4 font-serif text-[2.25rem] leading-none text-paper"
+                      className="flex items-baseline gap-4 py-4 font-serif text-[2.25rem] leading-none text-night"
                     >
                       {item.label}
                     </Link>
                   </motion.li>
                 ))}
               </ul>
-              <ArrowLink href="/#contacto" arrow="up-right" tone="dark" onClick={() => close(false)} className="mt-10">
+              <ArrowLink href="/#contacto" arrow="up-right" onClick={() => close(false)} className="mt-10">
                 Conversemos
               </ArrowLink>
             </nav>

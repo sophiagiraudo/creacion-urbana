@@ -7,6 +7,7 @@ import { ogImage, showPendingRenders } from "@/lib/media";
 import { Providers } from "@/components/layout/Providers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { SiteLoader } from "@/components/layout/SiteLoader";
 
 // Títulos: serif editorial moderna (referencia Aureli).
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             {children}
           </main>
           <Footer />
+          <WhatsAppFloat />
         </Providers>
       </body>
     </html>

@@ -2,6 +2,20 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ContactForm } from "./ContactForm";
 import { Accent } from "@/components/ui/WipeWord";
 import { PlanSketch } from "@/components/ui/PlanSketch";
+import { contactChannels } from "@/config/site";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { InstagramIcon } from "@/components/ui/InstagramIcon";
+
+const channelIcons = {
+  whatsapp: <WhatsAppIcon className="size-4" />,
+  email: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true" className="size-4">
+      <rect x="3" y="5" width="18" height="14" rx="1.5" />
+      <path d="m3.5 6 8.5 7 8.5-7" />
+    </svg>
+  ),
+  instagram: <InstagramIcon className="size-4" />,
+} as const;
 
 export function Contact() {
   return (
@@ -16,6 +30,33 @@ export function Contact() {
           <p className="type-body-lg mt-8 max-w-[24rem] text-body">
             Una propiedad para transformar, una idea o una oportunidad: contanos.
           </p>
+
+          {/* Canales directos (solo los confirmados) */}
+          <ul aria-label="Canales de contacto" className="mt-10 max-w-[24rem] border-t border-night/15">
+            {(Object.keys(channelIcons) as (keyof typeof channelIcons)[]).map((key) => {
+              const c = contactChannels[key];
+              if (!c.verified || !c.href || !c.value) return null;
+              const external = !c.href.startsWith("mailto:");
+              return (
+                <li key={key} className="border-b border-night/15">
+                  <a
+                    href={c.href}
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex items-center gap-4 py-4 text-night transition-colors hover:text-sky-strong"
+                  >
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-night/20">
+                      {channelIcons[key]}
+                    </span>
+                    <span className="flex flex-col">
+                      <span className="type-eyebrow text-muted">{c.label}</span>
+                      <span className="mt-1 text-[0.9375rem]">{c.value}</span>
+                    </span>
+                    {external ? <span className="sr-only"> (se abre en una pestaña nueva)</span> : null}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
         <div className="col-span-4 mt-16 md:col-span-12 lg:col-span-6 lg:col-start-7 lg:mt-0">

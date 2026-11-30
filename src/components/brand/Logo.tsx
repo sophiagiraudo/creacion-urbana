@@ -77,7 +77,7 @@ export function LogoHorizontal({ className = "" }: { className?: string }) {
       <Iso className="h-9 w-auto sm:h-10" weight={1.35} />
       <span aria-hidden="true" className="flex flex-col gap-[0.4rem] whitespace-nowrap font-brand uppercase leading-none">
         <span className="text-[0.6875rem] font-semibold tracking-[0.2em] sm:text-[0.75rem] sm:tracking-[0.26em]">Creación Urbana</span>
-        <span className="hidden text-[0.5rem] font-medium tracking-[0.34em] opacity-90 sm:block">Construcción &amp; Remodelación</span>
+        <span className="text-[0.4375rem] font-medium tracking-[0.26em] opacity-90 sm:text-[0.5rem] sm:tracking-[0.34em]">Construcción &amp; Remodelación</span>
       </span>
       <span className="sr-only">Creación Urbana — Construcción &amp; Remodelación</span>
     </span>

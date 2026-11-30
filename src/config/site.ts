@@ -49,8 +49,19 @@ export const contactChannels: {
   email: ContactChannel;
   instagram: ContactChannel;
 } = {
-  whatsapp: { label: "WhatsApp", value: null, href: null, verified: false },
-  email: { label: "Correo", value: null, href: null, verified: false },
+  // WhatsApp y correo confirmados por la clienta (30/11/2026).
+  whatsapp: {
+    label: "WhatsApp",
+    value: "+54 9 2954 23-8045",
+    href: "https://wa.me/5492954238045",
+    verified: true,
+  },
+  email: {
+    label: "Correo",
+    value: "creacionurbana4@gmail.com",
+    href: "mailto:creacionurbana4@gmail.com",
+    verified: true,
+  },
   instagram: {
     label: "Instagram",
     value: "@creacionurbanasr",

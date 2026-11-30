@@ -61,6 +61,12 @@
     scroll-margin-top: 4.5rem;
   }
 
+  /* Sin el recuadro de toque que pintan los navegadores móviles al tocar un link o botón. */
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-night);
     outline-offset: 3px;
