@@ -3,6 +3,7 @@ import { RenderImage } from "@/components/ui/RenderImage";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { ProjectsSequence } from "./ProjectsSequence";
+import { ProjectsSlides } from "./ProjectsSlides";
 import { Accent } from "@/components/ui/WipeWord";
 
 /**
@@ -18,7 +19,7 @@ export function Projects() {
       <div className="projects-viewport">
         <div className="projects-track shell">
           {/* Intro */}
-          <div className="project-panel project-panel--intro pb-14 pt-24 md:pt-32">
+          <div className="project-panel project-panel--intro pb-10 pt-20 md:pb-14 md:pt-32">
             <SectionLabel>Proyectos</SectionLabel>
             <h2 id="proyectos-titulo" className="type-headline mt-8 text-night">
               Ideas que <Accent>toman forma.</Accent>
@@ -28,23 +29,24 @@ export function Projects() {
             </p>
           </div>
 
+          <ProjectsSlides>
           {first ? (
             <article
               aria-labelledby={`p-${first.slug}`}
-              className="project-panel project-panel--wide grid-12 items-center py-14 md:py-20"
+              className="project-panel project-panel--wide grid-12 items-center lg:py-20"
             >
               <div className="col-span-4 md:col-span-7">
                 {first.images[0] ? (
                   <RenderImage asset={first.images[0]} badge={first.disclaimer} native moving sizes="(min-width: 768px) 652px, 100vw" />
                 ) : null}
               </div>
-              <div className="col-span-4 mt-8 md:col-span-5 md:mt-0 md:pl-4">
+              <div className="col-span-4 mt-5 md:col-span-5 md:mt-0 md:pl-4">
                 <ProjectMeta project={first} />
                 {first.images[1] ? (
                   <RenderImage
                     asset={first.images[1]}
                     native
-                    className="mt-10"
+                    className="mt-10 hidden md:block"
                     sizes="(min-width: 768px) 30vw, 100vw"
                   />
                 ) : null}
@@ -55,9 +57,9 @@ export function Projects() {
           {second ? (
             <article
               aria-labelledby={`p-${second.slug}`}
-              className="project-panel project-panel--wide grid-12 items-center py-14 md:py-20"
+              className="project-panel project-panel--wide grid-12 items-center lg:py-20"
             >
-              <div className="col-span-4 md:col-span-4">
+              <div className="order-2 col-span-4 mt-5 md:order-1 md:col-span-4 md:mt-0">
                 <ProjectMeta project={second} />
                 {second.images[1] ? (
                   <RenderImage
@@ -68,7 +70,7 @@ export function Projects() {
                   />
                 ) : null}
               </div>
-              <div className="col-span-4 mt-8 md:col-span-8 md:mt-0">
+              <div className="order-1 col-span-4 md:order-2 md:col-span-8">
                 {second.images[0] ? (
                   <RenderImage
                     asset={second.images[0]}
@@ -77,7 +79,7 @@ export function Projects() {
                     sizes="(min-width: 1024px) 46vw, (min-width: 768px) 64vw, 100vw"
                   />
                 ) : null}
-                <div className="mt-4 grid grid-cols-2 gap-4 md:mt-6 md:gap-6">
+                <div className="mt-6 hidden grid-cols-2 gap-6 md:grid">
                   {second.images.slice(2, 4).map((img, i) => (
                     <RenderImage
                       key={`${second.slug}-${i}`}
@@ -90,9 +92,10 @@ export function Projects() {
               </div>
             </article>
           ) : null}
+          </ProjectsSlides>
 
           {/* Cierre */}
-          <div className="project-panel project-panel--end flex flex-col items-start justify-center pb-24 pt-14 md:pb-32">
+          <div className="project-panel project-panel--end flex flex-col items-start justify-center pb-20 pt-12 md:pb-32 md:pt-14">
             <p className="font-serif text-3xl font-light leading-tight text-night md:text-[2.25rem]">
               Nuevos proyectos se sumarán a medida que se confirmen.
             </p>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Arrow as ArrowIcon } from "./Arrow";
 
 type Arrow = "right" | "up-right";
 type Tone = "light" | "dark";
@@ -29,13 +30,13 @@ function Inner({ children, arrow }: { children: React.ReactNode; arrow: Arrow })
       <span>{children}</span>
       <span
         aria-hidden="true"
-        className={`inline-block text-base leading-none transition-transform duration-500 ease-[var(--ease-editorial)] ${
+        className={`inline-flex text-[0.9375rem] leading-none transition-transform duration-500 ease-[var(--ease-editorial)] ${
           arrow === "right"
             ? "group-hover/link:translate-x-1"
             : "group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
         }`}
       >
-        {arrow === "right" ? "→" : "↗"}
+        <ArrowIcon direction={arrow} />
       </span>
       <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px overflow-hidden">
         <span className="absolute inset-0 origin-right bg-current opacity-50 transition-transform duration-500 ease-[var(--ease-editorial)] group-hover/link:scale-x-0" />

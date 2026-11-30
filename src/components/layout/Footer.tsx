@@ -4,6 +4,7 @@ import { LogoStacked } from "@/components/brand/Logo";
 import { Year } from "@/components/ui/Year";
 import { Marquee } from "@/components/ui/Marquee";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
+import { Arrow } from "@/components/ui/Arrow";
 
 const marqueeItems = ["Gestión integral", "Diseño", "Acompañamiento", "Desarrollos propios", "Remodelaciones", "Inversiones"];
 
@@ -67,8 +68,8 @@ export function Footer() {
 
             <div>
               <p className="type-eyebrow text-fog">Contacto</p>
-              <Link href="/#contacto" className="mt-5 inline-block text-sm text-paper transition-colors hover:text-sky">
-                Escribinos ↗
+              <Link href="/#contacto" className="mt-5 inline-flex items-center gap-2 text-sm text-paper transition-colors hover:text-sky">
+                Escribinos <Arrow direction="up-right" className="text-[0.8125rem]" />
               </Link>
             </div>
           </div>

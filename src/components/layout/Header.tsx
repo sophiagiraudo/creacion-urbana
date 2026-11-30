@@ -65,7 +65,10 @@ export function Header() {
   }, [open, close]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-ivory/75 backdrop-blur-xl backdrop-saturate-150">
+    <header className="sticky top-0 z-50 border-b border-line">
+      {/* El blur va en una capa aparte: backdrop-filter en el <header> convertiría al header en el
+          contenedor de los hijos `fixed` y el panel del menú móvil quedaría con altura 0. */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ivory/75 backdrop-blur-xl backdrop-saturate-150" />
       <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
         <Link href="/#inicio" className="text-night" aria-label="Creación Urbana, ir al inicio">
           <LogoHorizontal />
@@ -145,7 +148,7 @@ export function Header() {
                       onClick={() => close(false)}
                       className="flex items-baseline gap-4 py-4 font-serif text-[2.25rem] leading-none text-paper"
                     >
-                                            {item.label}
+                      {item.label}
                     </Link>
                   </motion.li>
                 ))}

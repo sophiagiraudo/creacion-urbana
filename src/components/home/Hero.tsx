@@ -81,16 +81,27 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Pie del hero */}
-        <div className="reveal-fade col-span-4 flex flex-col gap-6 md:col-span-12 md:flex-row md:items-end md:justify-between lg:self-end" style={{ "--d": "700ms" } as React.CSSProperties}>
-          <p className="type-eyebrow text-muted">Santa Rosa &nbsp;/&nbsp; La Pampa &nbsp;/&nbsp; Argentina</p>
-          <ul aria-label="Qué hacemos" className="flex flex-wrap gap-x-8 gap-y-2">
+        {/* Pie del hero. Móvil: grilla 2×2 numerada y la ubicación abajo. Escritorio: una sola línea. */}
+        <div
+          className="reveal-fade col-span-4 flex flex-col md:col-span-12 md:flex-row md:items-end md:justify-between md:gap-6 lg:self-end"
+          style={{ "--d": "700ms" } as React.CSSProperties}
+        >
+          <p className="type-eyebrow order-2 mt-6 border-t border-line pt-5 text-muted md:order-1 md:mt-0 md:border-0 md:pt-0">
+            Santa Rosa &nbsp;/&nbsp; La Pampa &nbsp;/&nbsp; Argentina
+          </p>
+          <ul
+            aria-label="Qué hacemos"
+            className="order-1 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-line pt-5 md:order-2 md:flex md:flex-wrap md:gap-x-8 md:gap-y-2 md:border-0 md:pt-0"
+          >
             {disciplines.map((d, i) => (
               <li key={d}>
                 <Link
                   href="/#servicios"
-                  className={`type-eyebrow transition-colors hover:text-night ${i === 0 ? "text-night" : "text-muted"}`}
+                  className={`type-eyebrow flex flex-col gap-1.5 transition-colors hover:text-night md:block ${i === 0 ? "text-night" : "text-muted"}`}
                 >
+                  <span aria-hidden="true" className="text-sky-strong md:hidden">
+                    0{i + 1}
+                  </span>
                   {d}
                 </Link>
               </li>

@@ -5,6 +5,7 @@ import { isPublishable } from "@/lib/media";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Accent } from "@/components/ui/WipeWord";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
+import { Arrow } from "@/components/ui/Arrow";
 
 /**
  * Galería de Instagram (fondo marfil), antes del footer.
@@ -58,7 +59,7 @@ export function InstagramFeed() {
                       aria-hidden="true"
                       className="absolute inset-0 flex items-end justify-end bg-night/0 p-3 text-paper opacity-0 transition-all duration-500 group-hover:bg-night/35 group-hover:opacity-100"
                     >
-                      ↗
+                      <Arrow direction="up-right" className="text-lg" />
                     </span>
                   </span>
                   <span className="sr-only"> (abre Instagram en una pestaña nueva)</span>

@@ -292,6 +292,44 @@
   to { opacity: 0; }
 }
 
+/* ---------- Proyectos: slider de proyectos (móvil y tablet) ---------- */
+/* En escritorio el contenedor no participa del layout: los paneles quedan en la secuencia/grilla. */
+.projects-slides {
+  display: contents;
+}
+@media (max-width: 1023.98px) {
+  .projects-slides {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.5rem;
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .projects-slides::-webkit-scrollbar {
+    display: none;
+  }
+  .projects-slides > .project-panel {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+    align-items: start;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .projects-slides {
+    gap: 1.5rem;
+    scroll-padding-inline: 2.5rem;
+    margin-inline: -2.5rem;
+    padding-inline: 2.5rem;
+  }
+  .projects-slides > .project-panel {
+    flex-basis: 88%;
+  }
+}
+
 /* ---------- Proyectos: secuencia horizontal (solo escritorio con GSAP activo) ---------- */
 .projects[data-mode="horizontal"] .projects-viewport {
   height: calc(100svh - 4.5rem);
