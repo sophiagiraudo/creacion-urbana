@@ -9,26 +9,27 @@
  *  números de los rótulos), hairlines, tipografía grande y aire. Sin efectos ni bloques de color.
  */
 @theme {
-  --color-ivory: #f4f3f0; /* fondo base: hueso cálido */
-  --color-paper: #fbfaf8; /* texto claro sobre night y superficies */
-  --color-stone: #e9e7e3; /* gris piedra */
-  --color-night: #13233a; /* azul noche: títulos y secciones oscuras */
-  --color-night-deep: #0b1626; /* footer y fondos profundos */
-  --color-graphite: #181818;
-  --color-ink: #101010;
+  --color-ivory: #fafafa; /* fondo base: hueso cálido */
+  --color-paper: #fafafa; /* texto claro sobre night y superficies */
+  --color-stone: #d8d2c6; /* gris piedra */
+  --color-night: #242d36; /* azul noche: títulos y secciones oscuras */
+  --color-night-deep: #242d36; /* footer y fondos profundos */
+  --color-graphite: #242d36;
+  --color-ink: #242d36;
 
   /* Celeste institucional */
-  --color-sky: #80bbd4; /* acentos, fondos de detalle, texto sobre night */
-  --color-sky-deep: #24607c; /* texto/acentos sobre fondos claros */
-  --color-sky-soft: #e4f0f5; /* fondo de sección suave */
+  --color-sky: #8babbc; /* acentos, fondos de detalle, texto sobre night */
+  --color-sky-strong: #627986; /* celeste más oscuro: cursivas sobre fondos claros (≥ 4.3 sobre blanco, ≥ 3 sobre lámina) */
+  --color-sky-deep: #242d36; /* texto/acentos sobre fondos claros */
+  --color-sky-soft: #fafafa; /* fondo de sección suave */
 
-  --color-lamina: #ece9e3; /* lámina beige (secciones intercaladas) */
+  --color-lamina: #d8d2c6; /* lámina beige (secciones intercaladas) */
 
-  --color-body: #3e474d; /* texto de párrafo sobre claro */
-  --color-muted: #5c656b; /* texto secundario sobre claro */
-  --color-fog: #a9b7bf; /* texto secundario sobre night */
-  --color-line: rgba(19, 35, 58, 0.14); /* hairlines sobre claro */
-  --color-control: #7d878d; /* bordes de formulario (≥ 3:1) */
+  --color-body: #242d36; /* texto de párrafo sobre claro */
+  --color-muted: #242d36; /* texto secundario sobre claro */
+  --color-fog: #8babbc; /* texto secundario sobre night */
+  --color-line: rgba(36, 45, 54, 0.14); /* hairlines sobre claro */
+  --color-control: #8babbc; /* bordes de formulario (≥ 3:1) */
 
   --font-serif: var(--font-newsreader), "Times New Roman", serif;
   --font-brand: var(--font-montserrat-brand), var(--font-manrope), sans-serif;
@@ -146,10 +147,10 @@
     font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
     line-height: 1.65;
   }
-  /* Palabra destacada: cursiva en azul petróleo (sobre oscuro pasa a celeste) */
+  /* Palabra destacada: cursiva en celeste oscuro sobre claro, celeste sobre night */
   .accent {
     font-style: italic;
-    color: var(--color-sky-deep);
+    color: var(--color-sky-strong);
   }
   .on-dark .accent,
   .accent-light {
@@ -243,6 +244,7 @@
   position: fixed;
   inset: 0;
   z-index: 200;
+  overflow: hidden;
   display: grid;
   place-items: center;
   background: var(--color-ivory);

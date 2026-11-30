@@ -1,11 +1,17 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 
 /**
  * Plano de planta (vivienda) que se dibuja línea por línea al entrar en pantalla.
  * Decorativo: hereda el color con `currentColor`; la opacidad la define quien lo usa.
+ * Con `loop`, mientras está en pantalla se dibuja, se sostiene, se borra y vuelve a empezar.
  */
+
+const HOLD = 3; // s que queda dibujado antes de borrarse (loop)
+const ERASE = 0.9; // s que tarda en borrarse
+const GAP = 0.5; // s en blanco antes de volver a dibujar
 
 // Muros (trazo grueso) con huecos para puertas y ventanas.
 const walls = [
@@ -92,36 +98,77 @@ interface BlueprintProps {
   furnish?: boolean;
   /** Velocidad: 1 = normal, 2 = el doble de lento. */
   pace?: number;
+  /** Repite el dibujo en loop mientras está en pantalla. */
+  loop?: boolean;
 }
 
-export function Blueprint({ className = "", delay = 0, weight = 1, labels: showLabels = true, furnish = true, pace = 1 }: BlueprintProps) {
+export function Blueprint({
+  className = "",
+  delay = 0,
+  weight = 1,
+  labels: showLabels = true,
+  furnish = true,
+  pace = 1,
+  loop = false,
+}: BlueprintProps) {
   const reduce = useReducedMotion();
-  const t = (n: number) => delay + n * pace;
+  const ref = useRef<SVGSVGElement>(null);
+  const inView = useInView(ref, { once: !loop, margin: "0px 0px -10% 0px" });
+  const [erased, setErased] = useState(false);
+  const [cycle, setCycle] = useState(0);
+  const shown = inView && !erased;
+
+  // Último trazo en terminar (≈ etiquetas a los 2 s + su fundido) → duración del dibujo.
+  const drawTime = (2 + 0.8) * pace;
+
+  // Loop: dibujado (+ HOLD) → borrado (ERASE + GAP) → nueva vuelta, mientras está en pantalla.
+  useEffect(() => {
+    if (!loop || !inView) return;
+    // La espera inicial (p. ej. el loader) solo cuenta en la primera vuelta.
+    const first = cycle === 0 ? delay : 0;
+    const erase = window.setTimeout(() => setErased(true), (first + drawTime + HOLD) * 1000);
+    const again = window.setTimeout(
+      () => {
+        setErased(false);
+        setCycle((c) => c + 1);
+      },
+      (first + drawTime + HOLD + ERASE + GAP) * 1000,
+    );
+    return () => {
+      window.clearTimeout(erase);
+      window.clearTimeout(again);
+      setErased(false);
+    };
+  }, [loop, inView, cycle, delay, drawTime]);
+
+  const start = cycle === 0 ? delay : 0;
+  const t = (n: number) => start + n * pace;
+  const hidden = { duration: ERASE * 0.4, delay: ERASE * 0.6 };
 
   const draw = (at: number, duration = 1.6) =>
     reduce
       ? {}
       : {
           initial: { pathLength: 0, opacity: 0 },
-          whileInView: { pathLength: 1, opacity: 1 },
-          viewport: { once: true, margin: "0px 0px -10% 0px" },
-          transition: {
-            pathLength: { duration: duration * pace, delay: t(at), ease: [0.65, 0, 0.35, 1] as const },
-            opacity: { duration: 0.01, delay: t(at) },
-          },
+          animate: shown ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 },
+          transition: shown
+            ? {
+                pathLength: { duration: duration * pace, delay: t(at), ease: [0.65, 0, 0.35, 1] as const },
+                opacity: { duration: 0.01, delay: t(at) },
+              }
+            : { pathLength: { duration: ERASE, ease: [0.65, 0, 0.35, 1] as const }, opacity: hidden },
         };
   const fade = (at: number) =>
     reduce
       ? {}
       : {
           initial: { opacity: 0 },
-          whileInView: { opacity: 1 },
-          viewport: { once: true, margin: "0px 0px -10% 0px" },
-          transition: { duration: 0.8, delay: t(at) },
+          animate: { opacity: shown ? 1 : 0 },
+          transition: shown ? { duration: 0.8, delay: t(at) } : { duration: ERASE * 0.5 },
         };
 
   return (
-    <svg viewBox="0 0 1200 720" className={className} aria-hidden="true" fill="none" stroke="currentColor">
+    <svg ref={ref} viewBox="0 0 1200 720" className={className} aria-hidden="true" fill="none" stroke="currentColor">
       <g strokeWidth={9 * weight} strokeLinecap="square">
         {walls.map((d, i) => (
           <motion.path key={d} d={d} {...draw(i * 0.08, 1.8)} />

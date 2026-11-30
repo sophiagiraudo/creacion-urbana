@@ -21,7 +21,7 @@ const newsreader = Newsreader({
 // Nombre de la marca: la tipografía del logo, en peso liviano para acompañar las líneas del isotipo.
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   variable: "--font-montserrat-brand",
   display: "swap",
 });
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f3f0",
+  themeColor: "#fafafa",
   width: "device-width",
   initialScale: 1,
 };

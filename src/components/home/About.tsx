@@ -4,14 +4,15 @@ import { AboutIso } from "./AboutIso";
 import { ProcessStages } from "./ProcessStages";
 import { Accent } from "@/components/ui/WipeWord";
 
-/** Nosotros: la única sección oscura, con el isotipo que se arma de fondo y el proceso que se arma al bajar. */
+/** Nosotros: la única sección oscura, el proceso que se arma al bajar y el isotipo que se arma de fondo al costado. */
 export function About() {
   return (
     <section id="nosotros" aria-labelledby="nosotros-titulo" className="on-dark relative overflow-hidden bg-night text-paper">
+      {/* Isotipo de fondo al costado derecho: apoyado abajo y cortado a la mitad por el borde de la pantalla,
+          así sus líneas quedan al costado y no se cruzan con el contenido. */}
+      <AboutIso className="absolute bottom-0 right-[-30rem] hidden aspect-[1516/1164] w-[40rem] text-paper/[0.09] lg:block 2xl:right-[-24rem] 2xl:w-[44rem]" />
       <div className="shell relative py-24 md:py-36">
         <div className="relative">
-          {/* Isotipo: ocupa solo el bloque del título (no se cruza con las etapas) y se desvanece hacia abajo. */}
-          <AboutIso className="absolute -right-[30%] -top-24 bottom-[-2rem] aspect-[1516/1164] text-paper/[0.11] [mask-image:linear-gradient(to_bottom,black_45%,transparent_100%)] md:-right-[18%] md:-top-36 lg:-right-[15%]" />
           <div className="grid-12 relative items-end gap-y-10">
             <div className="col-span-4 md:col-span-8">
               <SectionLabel tone="dark">Nosotros</SectionLabel>
@@ -32,9 +33,10 @@ export function About() {
           </div>
         </div>
 
-        <div className="mt-16 md:mt-24">
+        <div className="relative mt-16 md:mt-24">
           <ProcessStages />
         </div>
+
       </div>
     </section>
   );

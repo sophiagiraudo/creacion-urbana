@@ -20,13 +20,13 @@ export function Footer() {
         <div className="grid-12 gap-y-12">
           <Link
             href="/#inicio"
-            className="col-span-4 inline-block self-start text-paper md:col-span-3"
+            className="col-span-4 inline-block self-start text-paper md:col-span-12 lg:col-span-4"
             aria-label="Creación Urbana, volver al inicio"
           >
-            <LogoStacked className="w-[11rem] md:w-[12rem]" />
+            <LogoStacked />
           </Link>
 
-          <div className="col-span-4 grid grid-cols-2 gap-x-6 gap-y-10 md:col-span-9 md:grid-cols-4">
+          <div className="col-span-4 grid grid-cols-2 gap-x-6 gap-y-10 md:col-span-12 md:grid-cols-4 lg:col-span-8">
             <nav aria-label="Pie de página">
               <p className="type-eyebrow text-fog">Navegación</p>
               <ul className="mt-5 space-y-2">
@@ -74,11 +74,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-2 text-xs text-fog md:mt-20 md:flex-row md:justify-between">
+        <div className="mt-16 text-center text-xs text-fog md:mt-20">
           <p>
             © <Year /> {site.name}. Todos los derechos reservados.
           </p>
-          <p>Algunas imágenes corresponden a proyectos en desarrollo.</p>
         </div>
       </div>
     </footer>

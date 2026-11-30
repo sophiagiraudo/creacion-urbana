@@ -20,6 +20,8 @@ interface RenderImageProps {
   moving?: boolean;
   /** Video corto (mp4/webm, sin audio) que reemplaza a la imagen; la imagen queda como póster. */
   video?: string;
+  /** Etiqueta translúcida sobre la imagen (p. ej. tipo y ubicación del proyecto). */
+  badge?: string | null;
 }
 
 /**
@@ -35,6 +37,7 @@ export function RenderImage({
   native = false,
   moving = false,
   video,
+  badge,
 }: RenderImageProps) {
   const aspect = ratio ?? asset.width / asset.height;
   const effectiveWidth = Math.min(asset.width, Math.round(asset.height * aspect));
@@ -74,6 +77,11 @@ export function RenderImage({
         ) : (
           <Image src={asset.src} alt={asset.alt} fill sizes={sizes} priority={priority} className="object-cover" />
         )}
+        {badge ? (
+          <span className="type-eyebrow absolute bottom-4 left-4 z-10 rounded-full bg-stone/70 px-4 py-2 text-night backdrop-blur-md">
+            {badge}
+          </span>
+        ) : null}
       </div>
       {caption ? <figcaption className="type-eyebrow mt-3 text-muted">{caption}</figcaption> : null}
     </figure>

@@ -9,7 +9,7 @@ import { Contact } from "@/components/home/Contact";
 import { InstagramFeed } from "@/components/home/InstagramFeed";
 
 /**
- * Inicio. Los fondos se intercalan: hueso / night (Nosotros) / hueso / lámina / hueso / lámina / hueso / lámina / hueso.
+ * Inicio. Los fondos se intercalan: hueso / night: Nosotros / proyectos (fondo que cambia con cada panel) / lámina / hueso / lámina / hueso / lámina / hueso.
  */
 export default function HomePage() {
   return (

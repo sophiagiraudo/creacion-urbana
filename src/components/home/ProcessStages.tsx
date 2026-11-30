@@ -83,7 +83,7 @@ export function ProcessStages() {
       {/* Línea que conecta las etapas (escritorio) */}
       <motion.span
         aria-hidden="true"
-        className="absolute left-0 right-0 top-12 hidden h-px origin-left bg-paper/20 md:block"
+        className="absolute left-0 right-[calc((100%-4rem)/3-3rem)] top-12 hidden h-px origin-left bg-paper/20 md:block"
         {...(reduce
           ? {}
           : { initial: { scaleX: 0 }, whileInView: { scaleX: 1 }, viewport: view, transition: { duration: 1.6, ease } })}

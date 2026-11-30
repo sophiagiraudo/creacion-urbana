@@ -1,5 +1,5 @@
 import { ISO } from "./logo-paths";
-import { LOGO_FULL, LOGO_ISO, LOGO_TAG, LOGO_WORD } from "./logo-official";
+import { LOGO_ISO, LOGO_TAG, LOGO_WORD } from "./logo-official";
 
 interface IsoProps {
   className?: string;
@@ -68,27 +68,31 @@ export function Tagline({ className = "" }: { className?: string }) {
 }
 
 /**
- * Versión horizontal (header): isotipo, nombre y bajada del logo oficial en vector
- * (Montserrat Bold, igual que la marca), en una línea. Hereda el color con `currentColor`.
+ * Versión horizontal (header): isotipo en trazos + nombre en Montserrat liviana, la misma letra del loader.
+ * El grosor de las letras acompaña al de las líneas del isotipo.
  */
 export function LogoHorizontal({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
-      <LogoIso className="h-11 w-auto" />
-      <span aria-hidden="true" className="flex flex-col items-start gap-[0.4rem]">
-        <Wordmark className="h-[0.8rem] w-auto" />
-        <Tagline className="hidden h-[0.36rem] w-auto opacity-75 sm:block" />
+    <span className={`inline-flex items-center gap-3 sm:gap-3.5 ${className}`}>
+      <Iso className="h-9 w-auto sm:h-10" weight={1.35} />
+      <span aria-hidden="true" className="flex flex-col gap-[0.4rem] whitespace-nowrap font-brand uppercase leading-none">
+        <span className="text-[0.6875rem] font-semibold tracking-[0.2em] sm:text-[0.75rem] sm:tracking-[0.26em]">Creación Urbana</span>
+        <span className="hidden text-[0.5rem] font-medium tracking-[0.34em] opacity-90 sm:block">Construcción &amp; Remodelación</span>
       </span>
       <span className="sr-only">Creación Urbana — Construcción &amp; Remodelación</span>
     </span>
   );
 }
 
-/** Logo oficial completo (isotipo + nombre + bajada), tal cual el archivo de marca. */
+/** Versión apilada (footer): mismo isotipo en trazos y misma letra que el header, centrados. */
 export function LogoStacked({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-block ${className}`}>
-      <LogoPart part={LOGO_FULL} className="h-auto w-full" />
+    <span className={`inline-flex flex-col items-center gap-4 ${className}`}>
+      <Iso className="h-14 w-auto md:h-16" weight={1.35} />
+      <span aria-hidden="true" className="flex flex-col items-center gap-[0.5rem] whitespace-nowrap font-brand uppercase leading-none">
+        <span className="text-[0.875rem] font-semibold tracking-[0.24em] md:text-[0.9375rem]">Creación Urbana</span>
+        <span className="text-[0.5625rem] font-medium tracking-[0.3em] opacity-90 md:text-[0.625rem]">Construcción &amp; Remodelación</span>
+      </span>
       <span className="sr-only">Creación Urbana — Construcción &amp; Remodelación</span>
     </span>
   );

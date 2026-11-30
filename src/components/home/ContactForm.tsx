@@ -69,7 +69,7 @@ export function ContactForm() {
 
   const fieldClass = (f: Field) =>
     `mt-3 block w-full border-0 border-b bg-transparent px-0 py-3 text-base text-night placeholder:text-muted/80 focus:border-sky-deep focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 ${
-      errors[f] ? "border-[#a3261b]" : "border-control"
+      errors[f] ? "border-[#a3261b]" : "border-night"
     }`;
 
   const errorList = (Object.keys(errors) as Field[]).filter((k) => errors[k]);

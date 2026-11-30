@@ -3,7 +3,6 @@ import { contactChannels } from "@/config/site";
 import { publishedInstagramItems } from "@/data/instagram";
 import { isPublishable } from "@/lib/media";
 import { ArrowLink } from "@/components/ui/ArrowLink";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Accent } from "@/components/ui/WipeWord";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
 
@@ -23,11 +22,7 @@ export function InstagramFeed() {
       <div className="shell py-24 md:py-28">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
-            <div className="flex items-center gap-2.5 text-muted">
-              <InstagramIcon className="size-[1.125rem]" />
-              <SectionLabel>Instagram {profile.value}</SectionLabel>
-            </div>
-            <h2 id="instagram-titulo" className="type-headline mt-6 max-w-[18ch] text-night">
+            <h2 id="instagram-titulo" className="type-headline max-w-[18ch] text-night">
               Una mirada a nuestro <Accent>día a día.</Accent>
             </h2>
           </div>

@@ -35,7 +35,7 @@ export function Hero() {
             </span>
             <span className="reveal-line">
               <span className="text-night" style={{ "--i": 1 } as React.CSSProperties}>
-                vemos <em className="reveal-wipe italic">posibilidades.</em>
+                vemos <em className="reveal-wipe accent">posibilidades.</em>
               </span>
             </span>
           </h1>
@@ -57,6 +57,7 @@ export function Hero() {
         {/* Plano + imagen principal + detalle superpuesto */}
         <div className="relative col-span-4 md:col-span-8 md:col-start-5 lg:col-span-5 lg:col-start-8">
           <Blueprint
+            loop
             delay={AFTER_LOADER}
             weight={0.4}
             pace={0.75}

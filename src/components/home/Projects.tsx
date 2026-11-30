@@ -6,7 +6,7 @@ import { ProjectsSequence } from "./ProjectsSequence";
 import { Accent } from "@/components/ui/WipeWord";
 
 /**
- * Proyectos destacados (fondo blanco).
+ * Proyectos destacados (fondo animado con el scroll; la ubicación va como etiqueta translúcida sobre la imagen principal).
  * Base (móvil, tablet, reduced motion, sin JS): grilla editorial vertical.
  * Escritorio con movimiento: ProjectsSequence activa una secuencia horizontal vinculada al scroll.
  */
@@ -35,7 +35,7 @@ export function Projects() {
             >
               <div className="col-span-4 md:col-span-7">
                 {first.images[0] ? (
-                  <RenderImage asset={first.images[0]} native moving sizes="(min-width: 768px) 652px, 100vw" />
+                  <RenderImage asset={first.images[0]} badge={first.disclaimer} native moving sizes="(min-width: 768px) 652px, 100vw" />
                 ) : null}
               </div>
               <div className="col-span-4 mt-8 md:col-span-5 md:mt-0 md:pl-4">
@@ -72,6 +72,7 @@ export function Projects() {
                 {second.images[0] ? (
                   <RenderImage
                     asset={second.images[0]}
+                    badge={second.disclaimer}
                     moving
                     sizes="(min-width: 1024px) 46vw, (min-width: 768px) 64vw, 100vw"
                   />
@@ -108,7 +109,7 @@ export function Projects() {
 function ProjectMeta({
   project,
 }: {
-  project: { slug: string; title: string; summary: string; disclaimer: string | null };
+  project: { slug: string; title: string; summary: string };
 }) {
   return (
     <div>
@@ -116,7 +117,6 @@ function ProjectMeta({
         {project.title}
       </h3>
       <p className="mt-4 max-w-[26rem] text-[0.9375rem] leading-relaxed text-body">{project.summary}</p>
-      {project.disclaimer ? <p className="type-eyebrow mt-5 text-muted">{project.disclaimer}</p> : null}
     </div>
   );
 }
