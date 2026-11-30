@@ -6,12 +6,15 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ClipReveal, Parallax } from "@/components/ui/Parallax";
 import { ImageCycle } from "@/components/ui/ImageCycle";
 import { Accent } from "@/components/ui/WipeWord";
+import { PlanColumn } from "@/components/ui/PlanColumn";
 
-/** Inversiones (fondo blanco). */
+/** Inversiones (fondo blanco). Al costado derecho, un plano vertical que se despliega al scrollear. */
 export function Investments() {
   return (
-    <section id="inversiones" aria-labelledby="inversiones-titulo" className="bg-ivory">
-      <div className="shell grid-12 items-center py-24 md:py-32">
+    <section id="inversiones" aria-labelledby="inversiones-titulo" className="relative overflow-hidden bg-ivory">
+      {/* Plano vertical a todo el alto, pegado al borde derecho y casi oculto. */}
+      <PlanColumn className="absolute inset-y-0 right-0 hidden w-14 text-night/25 lg:block xl:w-36 2xl:w-44" />
+      <div className="shell grid-12 relative items-center py-24 md:py-32">
         <div className="relative col-span-4 md:col-span-5 lg:col-span-5">
           <ClipReveal>
             <ImageCycle

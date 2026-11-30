@@ -66,13 +66,13 @@ export function Header() {
   }, [open, close]);
 
   return (
-    <header className={`sticky top-0 z-50 border-b transition-colors duration-300 ${open ? "border-night/15" : "border-line"}`}>
+    <header className={`sticky top-0 z-50 border-b transition-colors duration-300 ${open ? "border-paper/10" : "border-line"}`}>
       {/* El blur va en una capa aparte: backdrop-filter en el <header> convertiría al header en el
           contenedor de los hijos `fixed` y el panel del menú móvil quedaría con altura 0. */}
       <div
         aria-hidden="true"
         className={`absolute inset-0 -z-10 transition-colors duration-300 ${
-          open ? "bg-sky" : "bg-ivory/75 backdrop-blur-xl backdrop-saturate-150"
+          open ? "bg-night" : "bg-ivory/75 backdrop-blur-xl backdrop-saturate-150"
         }`}
       />
       <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
@@ -110,20 +110,21 @@ export function Header() {
           <button
             ref={buttonRef}
             type="button"
-            className="flex h-11 items-center gap-3 text-[0.8125rem] font-semibold tracking-[0.04em] text-night lg:hidden"
+            className={`-mr-2.5 flex h-11 w-11 items-center justify-center text-[0.8125rem] font-semibold tracking-[0.04em] transition-colors duration-300 lg:hidden ${open ? "text-paper" : "text-night"}`}
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
             aria-controls={menuId}
             onClick={() => setOpen((v) => !v)}
           >
-            <span>{open ? "Cerrar" : "Menú"}</span>
+            {/* Solo ícono; el nombre accesible va en aria-label. */}
             <span aria-hidden="true" className="relative block h-3 w-6">
               <span
-                className={`absolute left-0 h-[2px] w-6 bg-night transition-transform duration-300 ${
+                className={`absolute left-0 h-[2px] w-6 bg-current transition-transform duration-300 ${
                   open ? "top-1.5 rotate-45" : "top-0"
                 }`}
               />
               <span
-                className={`absolute left-0 h-[2px] bg-night transition-all duration-300 ${
+                className={`absolute left-0 h-[2px] bg-current transition-all duration-300 ${
                   open ? "top-1.5 w-6 -rotate-45" : "top-3 w-4"
                 }`}
               />
@@ -139,7 +140,7 @@ export function Header() {
             id={menuId}
             data-lenis-prevent
             tabIndex={-1}
-            className="fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto bg-sky outline-none lg:hidden"
+            className="on-dark fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto bg-night outline-none lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -150,7 +151,7 @@ export function Header() {
                 {nav.map((item, i) => (
                   <motion.li
                     key={item.href}
-                    className="border-b border-night/15"
+                    className="border-b border-paper/10"
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.45, delay: 0.04 * i, ease: [0.22, 1, 0.36, 1] }}
@@ -158,14 +159,14 @@ export function Header() {
                     <Link
                       href={item.href}
                       onClick={() => close(false)}
-                      className="flex items-baseline gap-4 py-4 font-serif text-[2.25rem] leading-none text-night"
+                      className="flex items-baseline gap-4 py-4 font-serif text-[2.25rem] leading-none text-paper"
                     >
                       {item.label}
                     </Link>
                   </motion.li>
                 ))}
               </ul>
-              <ArrowLink href="/#contacto" arrow="up-right" onClick={() => close(false)} className="mt-10">
+              <ArrowLink href="/#contacto" arrow="up-right" tone="dark" onClick={() => close(false)} className="mt-10">
                 Conversemos
               </ArrowLink>
             </nav>

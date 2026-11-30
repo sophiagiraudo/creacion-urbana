@@ -1,7 +1,6 @@
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ContactForm } from "./ContactForm";
 import { Accent } from "@/components/ui/WipeWord";
-import { PlanSketch } from "@/components/ui/PlanSketch";
 import { contactChannels } from "@/config/site";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
@@ -20,7 +19,6 @@ const channelIcons = {
 export function Contact() {
   return (
     <section id="contacto" aria-labelledby="contacto-titulo" className="relative overflow-hidden bg-lamina">
-      <PlanSketch className="pointer-events-none absolute bottom-2 -left-20 hidden w-[28rem] text-night/35 lg:block" />
       <div className="shell grid-12 relative py-24 md:py-28 lg:pb-60 lg:pt-32">
         <div className="col-span-4 md:col-span-12 lg:col-span-5">
           <SectionLabel>Contacto</SectionLabel>
