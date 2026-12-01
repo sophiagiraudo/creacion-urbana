@@ -1,10 +1,10 @@
-# Control de calidad en cada pull request y en cada push: lint, tipos y build de producción.
+# Control de calidad en cada pull request: lint, tipos y build de producción.
+# Corre solo en pull requests para no duplicar la ejecución al subir la rama;
+# main se valida en pages.yml antes de publicar.
 name: CI
 
 on:
   pull_request:
-  push:
-    branches-ignore: [main] # main ya se valida en pages.yml antes de publicar
 
 concurrency:
   group: ci-${{ github.ref }}
