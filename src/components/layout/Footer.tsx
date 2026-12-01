@@ -2,9 +2,9 @@ import Link from "next/link";
 import { contactChannels, nav, site } from "@/config/site";
 import { LogoStacked } from "@/components/brand/Logo";
 import { Year } from "@/components/ui/Year";
-import { Marquee } from "@/components/ui/Marquee";
-import { InstagramIcon } from "@/components/ui/InstagramIcon";
-import { Arrow } from "@/components/ui/Arrow";
+import { Marquee } from "@/components/motion/Marquee";
+import { InstagramIcon } from "@/components/icons/InstagramIcon";
+import { Arrow } from "@/components/icons/Arrow";
 
 const marqueeItems = ["Gestión integral", "Diseño", "Acompañamiento", "Desarrollos propios", "Remodelaciones", "Inversiones"];
 

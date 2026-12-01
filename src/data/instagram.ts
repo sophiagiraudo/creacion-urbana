@@ -1,4 +1,4 @@
-import type { MediaAsset } from "@/lib/media";
+import type { InstagramItem } from "@/types";
 
 /**
  * Galería de Instagram — fase 1 estática.
@@ -9,17 +9,6 @@ import type { MediaAsset } from "@/lib/media";
  * (route handler o función de servidor), con token en variable de entorno privada
  * (nunca NEXT_PUBLIC_*), permisos vigentes y caché (revalidate). Sin scraping.
  */
-
-export type InstagramMediaType = "imagen" | "carrusel" | "video";
-
-export interface InstagramItem {
-  id: string;
-  image: MediaAsset;
-  /** URL de la publicación real; null si no se conoce (se enlaza al perfil). */
-  permalink: string | null;
-  type: InstagramMediaType;
-  approved: boolean;
-}
 
 const R = "/renders-por-validar";
 const placeholder = (id: string, file: string, size: number, alt: string): InstagramItem => ({

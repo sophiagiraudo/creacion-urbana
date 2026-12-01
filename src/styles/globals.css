@@ -1,0 +1,13 @@
+/*
+ * Punto de entrada de estilos. El orden de los imports respeta la cascada:
+ * tokens → base → componentes → animaciones → estilos por sección → preferencias de accesibilidad.
+ */
+@import "tailwindcss";
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+@import "./animations.css";
+@import "./site-loader.css";
+@import "./projects.css";
+@import "./reduced-motion.css";

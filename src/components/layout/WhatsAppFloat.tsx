@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { contactChannels } from "@/config/site";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 /**
  * Botón flotante de WhatsApp, abajo a la derecha en todas las páginas. Solo aparece si el canal está confirmado.

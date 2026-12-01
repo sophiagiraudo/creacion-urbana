@@ -1,0 +1,46 @@
+/* Estilos base de elementos HTML: foco visible, selección, anclas. */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  /* Sin el recuadro de toque que pintan los navegadores móviles al tocar un link o botón. */
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-night);
+    outline-offset: 3px;
+  }
+
+  /* Secciones que reciben foco al navegar por anclas: sin contorno */
+  section[tabindex="-1"]:focus,
+  main:focus {
+    outline: none;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-sky);
+  }
+
+  ::selection {
+    background: var(--color-night);
+    color: var(--color-paper);
+  }
+}

@@ -73,5 +73,3 @@ export const contactChannels: {
 
 /** El formulario no tiene backend. Cambiar a true solo al conectar un servicio real. */
 export const contactFormEnabled = false;
-
-export const isDev = process.env.NODE_ENV !== "production";

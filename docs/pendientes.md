@@ -4,10 +4,10 @@
 
 - [ ] **Fotos de antes y después** (prioridad).
   - Pares de fotos reales del mismo lugar, tomadas desde el mismo ángulo y encuadre.
-  - Cargarlas en `public/fotos-reales/antes-despues/` y agregarlas a `transformations` en `src/data/content.ts`. El archivo tiene un ejemplo comentado.
+  - Cargarlas en `public/fotos-reales/antes-despues/` y agregarlas a `transformations` en `src/data/transformations.ts`. El archivo tiene un ejemplo comentado.
   - El comparador se activa solo; con varios pares aparecen pestañas.
 - [ ] **Aprobar renders.**
-  - Al aprobar, cambiar `status` a `"render-aprobado"` en `src/lib/media.ts`.
+  - Al aprobar, cambiar `status` a `"render-aprobado"` en `src/data/media.ts`.
   - Si alguno no se aprueba, borrarlo de `public/renders-por-validar/`: esa carpeta se despliega aunque no se muestre.
 - [ ] **Renders en mayor resolución**, sobre todo las láminas de *Viviendas en esquina*. Hoy los recortes miden unos 650px de ancho y se muestran chicos para que no se pixelen.
 - [ ] **Fotografías reales** de obras y del equipo → `public/fotos-reales/`.

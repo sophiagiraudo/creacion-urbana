@@ -10,7 +10,7 @@ Nota para retomar el trabajo en una conversación nueva. Fecha: 2026-11-28.
   - El remote usa `https://sophiagiraudo@github.com/...` porque el Git de la compu tiene guardada también otra cuenta.
   - El build de Pages muestra los renders pendientes (`NEXT_PUBLIC_SHOW_PENDING_RENDERS=true`) (decidido en la conversación).
 - Desarrollo: `npx next dev -p 3124`. Chequeos: `npx tsc --noEmit` y `npx eslint src`. No hay Prettier en el proyecto.
-- Logo: `scripts/logo-from-pdf.py` genera `src/components/brand/logo-official.ts` desde `assets/marca/logo-creacion-urbana-vector.pdf`.
+- Logo: `scripts/logo-from-pdf.py` genera `src/components/brand/generated/logo-official.ts` desde `assets/marca/logo-creacion-urbana-vector.pdf`.
 - El formulario de contacto todavía no envía datos (se sacó el aviso a pedido).
 
 ## Pedidos para mobile (revisar a 390 px de ancho)

@@ -1,6 +1,6 @@
 import { Iso } from "@/components/brand/Logo";
-import { media } from "@/lib/media";
-import { withBasePath } from "@/lib/image-loader";
+import { media } from "@/data/media";
+import { withBasePath } from "@/lib/base-path";
 
 /**
  * Intro de marca en cada carga: las líneas del isotipo se dibujan una por una,

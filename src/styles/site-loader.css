@@ -1,0 +1,53 @@
+/* Intro de marca (components/layout/SiteLoader): el isotipo se dibuja y la página se abre. CSS puro: termina aunque falle el JS. */
+
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--color-ivory);
+  color: var(--color-night);
+  pointer-events: auto;
+  /* Salida con transform (corre en el compositor): no se traba aunque el JS esté hidratando. */
+  will-change: transform;
+  animation: loader-exit 850ms cubic-bezier(0.76, 0, 0.24, 1) 1.95s forwards;
+}
+/* El logo solo se desvanece (sin escalar ni mover: escalar líneas tan finas las hace vibrar). */
+/* Capa propia desde el inicio: si se promueve recién al desvanecerse, el dibujo salta medio píxel. */
+.site-loader__box {
+  will-change: opacity;
+  transform: translateZ(0);
+  animation: loader-content-exit 350ms ease-out 1.8s forwards;
+}
+.site-loader__iso path[pathLength] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1100ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+.site-loader__fill {
+  opacity: 0;
+  animation: fade-in 300ms ease-out 900ms forwards;
+}
+/* El nombre solo aparece (sin animar el espaciado: cambiar el ancho del texto movía el isotipo). */
+.site-loader__name {
+  opacity: 0;
+  animation: fade-in 600ms ease-out 850ms forwards;
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes fade-in {
+  to { opacity: 1; }
+}
+@keyframes loader-exit {
+  0% { transform: translateY(0); }
+  99% { transform: translateY(-100%); pointer-events: none; }
+  100% { transform: translateY(-100%); visibility: hidden; pointer-events: none; }
+}
+@keyframes loader-content-exit {
+  to { opacity: 0; }
+}

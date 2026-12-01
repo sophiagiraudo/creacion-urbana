@@ -1,0 +1,42 @@
+/* Animaciones decorativas reutilizables (keyframes y clases que las aplican). */
+
+@keyframes line-up {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+@keyframes wipe-in {
+  from { clip-path: inset(-20% 100% -20% 0); transform: translateX(-12px); }
+  to { clip-path: inset(-20% 0 -20% 0); transform: translateX(0); }
+}
+/* Imagen "viva": paneo y zoom lentos en loop (Proyectos) */
+.ken-burns img {
+  animation: ken-burns 16s ease-in-out infinite alternate;
+  transform-origin: 30% 60%;
+}
+@keyframes ken-burns {
+  from { transform: scale(1.02) translate(0, 0); }
+  to { transform: scale(1.14) translate(-3%, -2%); }
+}
+@keyframes mask-open {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Dinamismo: banda en movimiento y palabra destacada ---------- */
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+/* Sello giratorio */
+.badge-spin {
+  animation: spin 22s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,5 +1,5 @@
 """
-Genera src/components/brand/logo-official.ts a partir del PDF vectorial del logo.
+Genera src/components/brand/generated/logo-official.ts a partir del PDF vectorial del logo.
 Uso: python -I scripts/logo-from-pdf.py assets/marca/logo-creacion-urbana-vector.pdf
 Requiere PyMuPDF. Separa isotipo, nombre ("CREACIÓN URBANA") y bajada, cada uno con origen (0,0).
 """
@@ -11,7 +11,7 @@ from pathlib import Path
 import pymupdf
 
 SCALE = 4  # unidades del PDF (pt) → unidades del viewBox
-OUT = Path(__file__).resolve().parent.parent / "src/components/brand/logo-official.ts"
+OUT = Path(__file__).resolve().parent.parent / "src/components/brand/generated/logo-official.ts"
 
 svg = pymupdf.open(sys.argv[1])[0].get_svg_image(text_as_path=True)
 
