@@ -1,4 +1,5 @@
-import { media, type MediaAsset } from "@/lib/media";
+import type { Project } from "@/types";
+import { media } from "./media";
 
 /**
  * Datos de proyectos, preparados para migrar a un CMS (cada campo mapea 1:1 a un modelo de contenido).
@@ -7,33 +8,6 @@ import { media, type MediaAsset } from "@/lib/media";
  * - Variantes del mismo edificio se agrupan dentro de un único proyecto.
  * - No afirmar disponibilidad, dirección ni ejecución sin confirmación.
  */
-
-export type ProjectStatus =
-  /** Idea o propuesta sin confirmación de ejecución. */
-  | "propuesta-conceptual"
-  /** Estado aún no informado por el cliente. */
-  | "sin-confirmar"
-  | "en-desarrollo"
-  | "finalizado";
-
-export type ProjectKind = "residencial" | "comercial" | "mixto";
-
-export interface Project {
-  slug: string;
-  title: string;
-  kind: ProjectKind;
-  status: ProjectStatus;
-  /** Bajada corta visible (tipo y ubicación). */
-  disclaimer: string | null;
-  summary: string;
-  /** Imágenes del proyecto. La primera es la principal. */
-  images: MediaAsset[];
-  publish: boolean;
-  /** Notas internas: no se muestran en el sitio. */
-  internalNotes?: string;
-}
-
-
 export const projects: Project[] = [
   {
     slug: "viviendas-en-esquina",

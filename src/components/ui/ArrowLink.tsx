@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Arrow as ArrowIcon } from "./Arrow";
+import { Arrow as ArrowIcon } from "@/components/icons/Arrow";
 
 type Arrow = "right" | "up-right";
 type Tone = "light" | "dark";

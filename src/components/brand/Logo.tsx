@@ -1,5 +1,5 @@
-import { ISO } from "./logo-paths";
-import { LOGO_ISO, LOGO_TAG, LOGO_WORD } from "./logo-official";
+import { ISO } from "./generated/logo-strokes";
+import { LOGO_ISO, LOGO_TAG, LOGO_WORD } from "./generated/logo-official";
 
 interface IsoProps {
   className?: string;

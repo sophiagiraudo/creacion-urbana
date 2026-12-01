@@ -5,7 +5,7 @@
 // Salidas:
 //   public/brand/iso.svg · logo.svg (apilado) · logo-horizontal.svg
 //   src/app/icon.svg (favicon)
-//   src/components/brand/logo-paths.ts (datos para los componentes React)
+//   src/components/brand/generated/logo-strokes.ts (datos para los componentes React)
 // Uso: npm run logo
 import sharp from "sharp";
 import potrace from "potrace";
@@ -85,7 +85,7 @@ const svgDoc = (w, h, body, title, color = "currentColor") =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" fill="${color}" color="${color}" role="img" aria-label="${title}"><title>${title}</title>${body}</svg>\n`;
 
 await mkdir("public/brand", { recursive: true });
-await mkdir("src/components/brand", { recursive: true });
+await mkdir("src/components/brand/generated", { recursive: true });
 
 // Isotipo
 await writeFile("public/brand/iso.svg", svgDoc(ISO_W, ISO_H, isoMarkup(), "Creación Urbana"));
@@ -128,7 +128,7 @@ await writeFile(
 );
 
 await writeFile(
-  "src/components/brand/logo-paths.ts",
+  "src/components/brand/generated/logo-strokes.ts",
   `// Generado por scripts/trace-logo.mjs. No editar a mano.\n` +
     `export const ISO = ${JSON.stringify(ISO)} as const;\n` +
     `export const WORDMARK = ${JSON.stringify(WORDMARK)} as const;\n` +

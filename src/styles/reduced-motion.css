@@ -1,0 +1,18 @@
+/* Accesibilidad: con prefers-reduced-motion se omite el loader y se anulan animaciones y transiciones. Va último para ganar la cascada. */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --intro: 0s;
+  }
+  .site-loader {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

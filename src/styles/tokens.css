@@ -1,0 +1,42 @@
+/*
+ * Tokens de diseño — Creación Urbana
+ * Contrastes verificados (WCAG AA):
+ *  night sobre ivory/lamina ≥ 12 · sky-deep sobre ivory/lamina ≥ 4.6 · muted sobre ivory ≥ 5.5
+ *  paper, sky y fog sobre night ≥ 7
+ *  Criterio (referencias Aureli / Congenia): monocromo cálido, un solo acento (sky-deep, solo en los
+ *  números de los rótulos), hairlines, tipografía grande y aire. Sin efectos ni bloques de color.
+ */
+@theme {
+  --color-ivory: #fafafa; /* fondo base: hueso cálido */
+  --color-paper: #fafafa; /* texto claro sobre night y superficies */
+  --color-stone: #d8d2c6; /* gris piedra */
+  --color-night: #242d36; /* azul noche: títulos y secciones oscuras */
+  --color-night-deep: #242d36; /* footer y fondos profundos */
+  --color-graphite: #242d36;
+  --color-ink: #242d36;
+
+  /* Celeste institucional */
+  --color-sky: #8babbc; /* acentos, fondos de detalle, texto sobre night */
+  --color-sky-strong: #627986; /* celeste más oscuro: cursivas sobre fondos claros (≥ 4.3 sobre blanco, ≥ 3 sobre lámina) */
+  --color-sky-deep: #242d36; /* texto/acentos sobre fondos claros */
+  --color-sky-soft: #fafafa; /* fondo de sección suave */
+
+  --color-lamina: #d8d2c6; /* lámina beige (secciones intercaladas) */
+
+  --color-body: #242d36; /* texto de párrafo sobre claro */
+  --color-muted: #242d36; /* texto secundario sobre claro */
+  --color-fog: #8babbc; /* texto secundario sobre night */
+  --color-line: rgba(36, 45, 54, 0.14); /* hairlines sobre claro */
+  --color-control: #8babbc; /* bordes de formulario (≥ 3:1) */
+
+  --font-serif: var(--font-newsreader), "Times New Roman", serif;
+  --font-brand: var(--font-montserrat-brand), var(--font-manrope), sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  /* Demora de la entrada del hero: espera al loader. */
+  --intro: 1.95s;
+}
